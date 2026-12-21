@@ -4,7 +4,7 @@
 <body><main>
 <nav><a href="index.html">Home</a><a href="robot-touch.html">Robot manipulation</a><a href="edgar.html">Autonomous driving</a></nav>
 <h1>Autonomous driving: motion prediction for the research vehicle EDGAR</h1>
-<p class="sub">TUM Chair of Automotive Technology (FTM) · semester thesis · 2026<br>
+<p class="sub">TUM Institute of Automotive Technology (FTM) · semester thesis · Jan 2026 – Aug 2026<br>
 <i>From Sim-to-Real: Development of a Motion Prediction ROS&nbsp;2 Node for the EDGAR Research Platform</i></p>
 
 <h2>Goal</h2>
@@ -13,8 +13,8 @@
 <h2>What I did</h2>
 <ul>
 <li><b>Model selection:</b> compared six predictors of the UniTraj framework for benchmark accuracy and deployability, and selected EMP as the best compromise between accuracy, model complexity, training effort, and inference latency.</li>
-<li><b>Training:</b> unified and balanced nuScenes, Argoverse&nbsp;2, and Waymo Open Motion data; trained with stochastic suffix masking and position-noise augmentation for robustness to variable observation histories and imperfect tracking.</li>
-<li><b>Deployment:</b> exported the model and integrated it into the EDGAR software stack as a ROS&nbsp;2 node, with input preprocessing, TensorRT inference, and output postprocessing.</li>
+<li><b>Training:</b> unified and balanced nuScenes, Argoverse&nbsp;2, and Waymo Open Motion data (2.1&nbsp;million scenarios, 6&nbsp;s prediction horizon); trained with stochastic suffix masking and position-noise augmentation for robustness to variable observation histories and imperfect tracking.</li>
+<li><b>Deployment:</b> exported the model and integrated it into the Autoware-based EDGAR software stack as a C++ ROS&nbsp;2 node that meets the on-board real-time requirements, with input preprocessing, TensorRT inference, and output postprocessing.</li>
 <li><b>Evaluation:</b> prediction accuracy, multimodality, robustness to observation and position perturbations, runtime, and qualitative behavior in real recordings from Munich.</li>
 </ul>
 
@@ -23,6 +23,7 @@
 <li>EMP reached competitive accuracy and benefited from contextual information and the default 2.1&nbsp;s observation history.</li>
 <li>The learned and the map-based predictors have complementary strengths: EMP was strongest in scenes with strong road interactions, while the map-based predictor stayed competitive in simpler scenes.</li>
 <li>The results support EMP as the primary vehicle predictor for EDGAR, but not replacing the map-based predictor everywhere without planner-in-the-loop evaluation.</li>
+<li>A paper based on the results is in preparation.</li>
 </ul>
 
 <div class="tags"><span>Python</span><span>PyTorch</span><span>C++</span><span>ROS 2</span><span>TensorRT</span><span>UniTraj</span></div>
