@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dexterous imitation learning with touch – Yijun Liu</title><meta name="description" content="Imitation learning with and without touch on a three-finger robot hand."><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav><a href="index.html">Home</a><a href="robot-touch.html">Robot manipulation</a><a href="edgar.html">Autonomous driving</a></nav>
+<h1>Robot manipulation: dexterous imitation learning with touch</h1>
+<p class="sub">EPFL CREATE Lab · semester project · 2026 (ongoing)</p>
+
+<h2>Question</h2>
+<p>Robots that learn manipulation from human demonstrations usually rely on cameras. This project asks when a sense of touch adds something that vision does not, and what touch contributes when it does.</p>
+
+<h2>Setup</h2>
+<ul>
+<li>UR5 robot arm with a three-finger hand; magnetic tactile sensors on the phalanges.</li>
+<li>A fixed third-person camera and a camera mounted on the hand.</li>
+<li>Demonstrations recorded by teleoperation (VR hand tracking or a gamepad).</li>
+</ul>
+
+<h2>Method</h2>
+<ul>
+<li>Action Chunking with Transformers (ACT): from the current images, tactile signals, and robot state, the policy predicts the next 2&nbsp;s of arm and finger motion.</li>
+<li>For each task, two policies that are identical except for the tactile input were trained on the same demonstrations.</li>
+<li>Each policy was tested in 30 trials on the real robot, and the success rates were compared with exact statistical tests.</li>
+</ul>
+
+<h2>Tasks and results</h2>
+<table>
+<tr><th>Task</th><th>With touch</th><th>Without touch</th></tr>
+<tr><td>Phone insertion: flip a phone lying on a table, regrasp it, insert it into a stand</td><td>30/30</td><td>23/30 (p&nbsp;=&nbsp;0.011)</td></tr>
+<tr><td>Weight sorting: two bottles that look the same, 27&nbsp;g and 200&nbsp;g, into a basket or a tray (third-person camera only)</td><td>30/30</td><td>23/30 (p&nbsp;=&nbsp;0.016)</td></tr>
+<tr><td>Weight sorting with both cameras</td><td colspan="2">no measurable difference (p&nbsp;=&nbsp;1.0)</td></tr>
+<tr><td>Fruit sorting: fruits and vegetables into a tray or a basket, including objects not seen in the demonstrations</td><td>26/30</td><td>26/30</td></tr>
+</table>
+
+<h2>What I learned</h2>
+<ul>
+<li>Touch mattered where vision could not see the deciding cue. When the in-hand camera could see a heavy bottle slip, touch was redundant; without that view, touch was needed to sort reliably.</li>
+<li>The failures of the policy without touch had different forms in the two tasks: in phone insertion, most failures were a phone that was not lifted after the regrasp; in weight sorting, light bottles were released into the tray for heavy bottles.</li>
+<li>Success rate alone can hide differences: offline replays of the recorded observations showed where the policies' decisions diverged.</li>
+<li>As a comparison, a coding agent was asked to write a non-neural control program from the same demonstrations.</li>
+</ul>
+
+<div class="tags"><span>Python</span><span>PyTorch</span><span>LeRobot / ACT</span><span>Tactile sensing</span><span>UR5</span><span>Real-robot evaluation</span></div>
+<footer>The code of these lab projects is private; it is available on request for collaboration or application purposes. Contact: <a href="mailto:yijun.liu@epfl.ch">yijun.liu@epfl.ch</a></footer>
+</main></body></html>
